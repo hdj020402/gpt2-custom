@@ -1,6 +1,7 @@
 import math
 import os
 import logging
+import hashlib
 import torch
 from typing import Callable
 from transformers import (
@@ -135,22 +136,36 @@ def build_trainer(param: dict) -> Trainer:
     custom_mt = load_custom_module(param.get('custom_metrics'), name="custom_metrics")
 
     datasets = gen_dataset(param)
+    corpus = datasets['corpus']
+    added = datasets['added_tokens']
     tokenizer = gen_tokenizer(
-        corpus=datasets['corpus'][param['corpus_column']],
+        corpus=corpus[param['corpus_column']] if corpus is not None else None,
         vocab_size=param['vocab_size'],
-        added_tokens=datasets['added_tokens'][param['added_tokens_column']])
+        added_tokens=added[param['added_tokens_column']] if added is not None else [])
 
     # Determine tokenize function and batched mode
     tokenize_fn = getattr(custom_tk, 'tokenize', None) or tokenize
     tk_batched = getattr(custom_tk, 'tk_batched', True)
 
-    # Build cache hash (include custom tokenize file if present)
+    # Build cache hash — key on the tokenized data (train/val) and everything
+    # that determines the tokenization: corpus content, effective vocab size,
+    # added tokens, the target column, context length (n_ctx), and the custom
+    # tokenize function. Use len(tokenizer) rather than config vocab_size since
+    # vocab_size is an upper bound (e.g. 90000 vs 90001 can be identical).
+    # Join with '|' (absent from the hex/digit alphabets) then md5 to a fixed
+    # 32-char opaque key, so field boundaries can never collide.
     data_hash = hash_dataset(param)
-    cache_key = data_hash['train_val']
     custom_tk_path = param.get('custom_tokenize')
-    if custom_tk_path:
-        custom_hash = hash_files(os.path.abspath(custom_tk_path))
-        cache_key = f"{cache_key}_{custom_hash}"
+    custom_hash = hash_files(os.path.abspath(custom_tk_path)) if custom_tk_path else None
+    cache_key = hashlib.md5("|".join([
+        data_hash['train_val'] or "",
+        data_hash['corpus'] or "",
+        str(len(tokenizer)),
+        data_hash['added_tokens'] or "",
+        param['column'],
+        str(param['n_ctx']),
+        custom_hash or "",
+    ]).encode()).hexdigest()
 
     os.makedirs('./cache/tokenized', exist_ok=True)
     cache_path = f"./cache/tokenized/{cache_key}"

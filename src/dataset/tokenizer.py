@@ -2,12 +2,15 @@ from typing import Iterable
 from transformers import AutoTokenizer, PreTrainedTokenizer
 
 def gen_tokenizer(
-    corpus: Iterable[str],
+    corpus: Iterable[str] | None,
     vocab_size: int,
     added_tokens: Iterable[str]
 ) -> PreTrainedTokenizer:
-    old_tokenizer = AutoTokenizer.from_pretrained('configs/gpt2-original')
-    tokenizer = old_tokenizer.train_new_from_iterator(corpus, vocab_size=vocab_size)
+    base_tokenizer = AutoTokenizer.from_pretrained('configs/gpt2-original')
+    if corpus is None:
+        tokenizer = base_tokenizer
+    else:
+        tokenizer = base_tokenizer.train_new_from_iterator(corpus, vocab_size=vocab_size)
     tokenizer.add_tokens(list(added_tokens))
     tokenizer.add_special_tokens(
         special_tokens_dict={

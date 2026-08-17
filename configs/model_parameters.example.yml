@@ -10,14 +10,14 @@ dataset:
   test_file: null
   column: null   # column name holding the text to model
 corpus:
-  file: null
+  file: null          # null → use GPT-2's pretrained BPE directly; set a CSV to retrain from corpus
   column: 'text'
 added_tokens:
   file: null
   column: 'token'
 custom_tokenize: null   # Path to .py defining custom tokenize function (changes invalidate cache)
 custom_metrics: null    # Path to .py defining compute_metrics/preprocess_logits (no cache impact)
-vocab_size: 1000
+vocab_size: 1000        # only used when corpus.file is set (BPE retraining)
 tk_num_proc: 4
 per_device_train_batch_size: 32
 dataloader_num_workers: 4

@@ -150,6 +150,13 @@ See `--help` for all options.
 
 Responsible for data loading, preprocessing, and tokenizer construction.
 
+**Tokenizer construction** (`gen_tokenizer`): when `corpus.file` is set, the tokenizer is
+trained from that corpus via `train_new_from_iterator` with the configured `vocab_size`
+(a domain-specific BPE). When `corpus.file` is `null`, it falls back to GPT-2's pretrained
+BPE directly (50,257 tokens) and `vocab_size` is ignored. Either way, special tokens
+(`<|endoftext|>`, `<pad>`) and any `added_tokens` are applied, and the model embedding
+size automatically matches `len(tokenizer)`.
+
 ### Model Training (src/training/)
 
 Contains model training and hyperparameter optimization functionality, using Hugging Face Transformers library for training.
