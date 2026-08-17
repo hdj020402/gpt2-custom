@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 def gen_prompts(param: dict) -> list[str]:
     datasets = gen_dataset(param)
     prompts_list = []
-    for sample in datasets['test']['test']:
+    for sample in datasets['test']:
         full_text: str = sample[param['target']]
         energy_tag_start_index = full_text.find(param['start_token'], 1)
         if energy_tag_start_index != -1:
