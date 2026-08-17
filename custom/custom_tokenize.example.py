@@ -26,7 +26,7 @@ tk_batched: bool = True
 # def tokenize(
 #     tokenizer: PreTrainedTokenizer,
 #     batch: dict[str, Any],
-#     target: str,
+#     column: str,
 #     context_length: int,
 # ) -> dict[str, list[int]]:
 #     """
@@ -35,7 +35,7 @@ tk_batched: bool = True
 #     Args:
 #         tokenizer: tokenizer with registered special tokens
 #         batch: sample dict (single sample if tk_batched=False, batch if True)
-#         target: column name containing text
+#         column: name of the column holding the text
 #         context_length: max token length
 #
 #     Returns:
@@ -43,6 +43,6 @@ tk_batched: bool = True
 #         If "labels" is returned, the framework will auto-switch to a data collator
 #         that pads labels with -100 (ignore_index).
 #     """
-#     text = batch[target]
+#     text = batch[column]
 #     encoding = tokenizer(text, truncation=True, max_length=context_length)
 #     return {"input_ids": encoding["input_ids"]}

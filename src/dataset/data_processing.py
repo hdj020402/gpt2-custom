@@ -7,7 +7,7 @@ _DATASET_SPECS: dict[str, list[str]] = {
     "train_val":     ["train_file", "val_file"],
     "test":          ["test_file"],
     "corpus":        ["corpus_file"],
-    "custom_tokens": ["custom_tokens_file"],
+    "added_tokens":  ["added_tokens_file"],
 }
 
 

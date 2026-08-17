@@ -8,11 +8,11 @@ dataset:
   train_file: null
   val_file: null
   test_file: null
-  target: null   # column name holding the text to model
+  column: null   # column name holding the text to model
 corpus:
   file: null
   column: 'text'
-custom_tokens:
+added_tokens:
   file: null
   column: 'token'
 custom_tokenize: null   # Path to .py defining custom tokenize function (changes invalidate cache)

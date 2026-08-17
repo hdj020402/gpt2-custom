@@ -31,11 +31,11 @@ class AppConfig:
     train_file: str | None = None
     val_file: str | None = None
     test_file: str | None = None
-    target: str | None = None
+    column: str | None = None
     corpus_file: str | None = None
     corpus_column: str = "text"
-    custom_tokens_file: str | None = None
-    custom_tokens_column: str = "token"
+    added_tokens_file: str | None = None
+    added_tokens_column: str = "token"
     custom_tokenize: str | None = None
     custom_metrics: str | None = None
     vocab_size: int = 1000
@@ -125,9 +125,9 @@ class AppConfig:
                     "model_parameters.yml: mode='generation' requires 'pretrained_model' to be set."
                 )
 
-        if not self.target:
+        if not self.column:
             raise ValueError(
-                "model_parameters.yml: 'target' is required (the text column name) "
+                "model_parameters.yml: 'column' is required (the text column name) "
                 "but is empty or missing."
             )
 

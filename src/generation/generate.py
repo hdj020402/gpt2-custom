@@ -12,7 +12,7 @@ def gen_prompts(param: dict) -> list[str]:
     datasets = gen_dataset(param)
     prompts_list = []
     for sample in datasets['test']:
-        full_text: str = sample[param['target']]
+        full_text: str = sample[param['column']]
         energy_tag_start_index = full_text.find(param['start_token'], 1)
         if energy_tag_start_index != -1:
             prompt = full_text[:energy_tag_start_index + len(param['start_token'])]
@@ -51,7 +51,7 @@ def generation(param: dict):
             for prompt, generated_text in zip(prompts_list, generated_texts)
             ]
         pd.DataFrame(
-            {param['target']: full_generated_sequences}
+            {param['column']: full_generated_sequences}
             ).to_csv(f"{param['output_dir']}/generated_texts.csv", index=False)
 
 def generation_cpu(param: dict):
@@ -90,5 +90,5 @@ def generation_cpu(param: dict):
             ]
 
         pd.DataFrame(
-            {param['target']: full_generated_sequences}
+            {param['column']: full_generated_sequences}
             ).to_csv(f"{param['output_dir']}/generated_texts.csv", index=False)

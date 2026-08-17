@@ -184,7 +184,8 @@ SKIP_PARAMS = {
     # Paths that point to data files — vary by machine but don't carry
     # useful information for run comparison.  Module paths like
     # custom_tokenize / custom_metrics are intentionally kept.
-    "train_file", "val_file", "test_file", "corpus_file", "custom_tokens_file",
+    "dataset.train_file", "dataset.val_file", "dataset.test_file",
+    "corpus.file", "added_tokens.file",
     "pretrained_model",
     "output_dir", "resume_from_checkpoint", "time",
     "mode",

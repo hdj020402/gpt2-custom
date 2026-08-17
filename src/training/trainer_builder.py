@@ -138,7 +138,7 @@ def build_trainer(param: dict) -> Trainer:
     tokenizer = gen_tokenizer(
         corpus=datasets['corpus'][param['corpus_column']],
         vocab_size=param['vocab_size'],
-        added_tokens=datasets['custom_tokens'][param['custom_tokens_column']])
+        added_tokens=datasets['added_tokens'][param['added_tokens_column']])
 
     # Determine tokenize function and batched mode
     tokenize_fn = getattr(custom_tk, 'tokenize', None) or tokenize
@@ -164,7 +164,7 @@ def build_trainer(param: dict) -> Trainer:
                 lambda x: tokenize_fn(
                     tokenizer=tokenizer,
                     batch=x,
-                    target=param['target'],
+                    column=param['column'],
                     context_length=param['n_ctx']
                     ),
                 batched=tk_batched,

@@ -182,7 +182,7 @@ cp custom/custom_metrics.example.py custom/custom_metrics.py
 
 | Name | Type | Purpose |
 | ------ | ------ | --------- |
-| `tokenize(tokenizer, batch, target, context_length)` | function | Override default tokenization (e.g. label masking) |
+| `tokenize(tokenizer, batch, column, context_length)` | function | Override default tokenization (e.g. label masking) |
 | `tk_batched` | `bool` | Control `dataset.map(batched=?)` (default: `True`) |
 
 ### custom_metrics module

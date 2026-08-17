@@ -21,11 +21,11 @@ def gen_tokenizer(
 def tokenize(
     tokenizer: PreTrainedTokenizer,
     batch: dict,
-    target: str,
+    column: str,
     context_length: int
     ) -> dict[str, list[list[int]]]:
     outputs = tokenizer(
-        batch[target],
+        batch[column],
         truncation=True,
         max_length=context_length,
         return_overflowing_tokens=True,
