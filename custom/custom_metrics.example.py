@@ -19,8 +19,24 @@ from transformers import PreTrainedTokenizer, EvalPrediction
 metric_for_best_model: str = "eval_loss"
 greater_is_better: bool = False
 
-# Injected at runtime by the framework — available for use in compute_metrics
-# tokenizer: PreTrainedTokenizer
+# ── Runtime-injected attributes ──────────────────────────────────────────────
+# The framework attaches these to this module (``sys.modules[__name__]``) so
+# compute_metrics can reach them.  Access them via ``sys.modules[__name__].<attr>``.
+#
+# Always present when ``custom_metrics`` is configured:
+#   tokenizer: PreTrainedTokenizer   — the tokenizer used for training
+#
+# Present only when ``compute_metrics`` is defined:
+#   model:         the model under evaluation   (set at eval time, not import)
+#   device:        torch.device of that model   (set at eval time)
+#   eval_dataset:  the val split (sharded per rank in DDP)
+#
+#   Autoregressive (AR) generation knobs, read from model_parameters.yml:
+#   ar_temperature:     float
+#   ar_max_new_tokens:  int
+#   ar_batch_size:      int
+#   ar_start_token:     str | None   — None when unset in the config
+#   ar_stop_token:      str | None   — None when unset in the config
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # preprocess_logits_for_metrics
