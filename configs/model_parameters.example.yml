@@ -8,7 +8,7 @@ dataset:
   train_file: null
   val_file: null
   test_file: null
-  target: 'moltxt'
+  target: null   # column name holding the text to model
 corpus:
   file: null
   column: 'text'
@@ -56,8 +56,8 @@ fp16: false          # float16 (use only if GPU doesn't support bf16, e.g. V100/
 ### Generation ###
 device: cuda
 pretrained_model: null
-start_token: '<Energy:>'
-stop_token: '</ei1a>'
+start_token: null   # marker before the region to generate (AR metrics / prompt extraction)
+stop_token: null    # marker that ends generation
 temperature: 0.0
 max_tokens: 100
 

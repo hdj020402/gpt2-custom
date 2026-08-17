@@ -231,11 +231,11 @@ def build_trainer(param: dict) -> Trainer:
             custom_mt.eval_dataset = full_eval.select(range(start, end))
         else:
             custom_mt.eval_dataset = full_eval
-        custom_mt.ar_temperature = param.get('temperature', 0.0)
-        custom_mt.ar_max_new_tokens = param.get('max_tokens', 100)
-        custom_mt.ar_start_token = param.get('start_token', '<Energy:>')
-        custom_mt.ar_stop_token = param.get('stop_token', '<END>')
-        custom_mt.ar_batch_size = param.get('per_device_train_batch_size', 8)
+        custom_mt.ar_temperature = param['temperature']
+        custom_mt.ar_max_new_tokens = param['max_tokens']
+        custom_mt.ar_start_token = param['start_token']
+        custom_mt.ar_stop_token = param['stop_token']
+        custom_mt.ar_batch_size = param['per_device_train_batch_size']
 
     if param['mode'] == 'training':
         trainer = gen_trainer(

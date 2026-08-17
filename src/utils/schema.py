@@ -31,7 +31,7 @@ class AppConfig:
     train_file: str | None = None
     val_file: str | None = None
     test_file: str | None = None
-    target: str = "moltxt"
+    target: str | None = None
     corpus_file: str | None = None
     corpus_column: str = "text"
     custom_tokens_file: str | None = None
@@ -73,8 +73,8 @@ class AppConfig:
     # ── Generation ──
     device: str = "cuda"
     pretrained_model: str | None = None
-    start_token: str = "<Energy:>"
-    stop_token: str = "</ei1a>"
+    start_token: str | None = None
+    stop_token: str | None = None
     temperature: float = 0.0
     max_tokens: int = 100
 
@@ -123,6 +123,19 @@ class AppConfig:
             if not self.pretrained_model:
                 raise ValueError(
                     "model_parameters.yml: mode='generation' requires 'pretrained_model' to be set."
+                )
+
+        if not self.target:
+            raise ValueError(
+                "model_parameters.yml: 'target' is required (the text column name) "
+                "but is empty or missing."
+            )
+
+        if self.mode == "generation":
+            if not self.start_token or not self.stop_token:
+                raise ValueError(
+                    "model_parameters.yml: mode='generation' requires 'start_token' and "
+                    "'stop_token' to be set."
                 )
 
     def to_dict(self) -> dict[str, Any]:
