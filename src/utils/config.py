@@ -7,7 +7,24 @@ from src.utils.schema import AppConfig, EarlyStoppingConfig
 
 
 def _dict_to_config(raw: dict) -> AppConfig:
-    """Convert raw YAML dict to AppConfig, handling nested early_stopping."""
+    """Convert raw YAML dict to AppConfig, handling nested groups."""
+    # Flatten nested ``dataset`` / ``corpus`` / ``custom_tokens`` groups into
+    # flat keys so downstream code (and HPO) keeps reading a flat ``param``
+    # dict.  ``dataset`` is promoted wholesale; ``corpus``/``custom_tokens``
+    # expand into ``*_file`` / ``*_column`` keys (``column`` is optional and
+    # falls back to the dataclass default when omitted).
+    ds = raw.pop("dataset", None)
+    if isinstance(ds, dict):
+        raw.update(ds)
+
+    for group in ("corpus", "custom_tokens"):
+        sub = raw.pop(group, None)
+        if isinstance(sub, dict):
+            raw[f"{group}_file"] = sub.get("file")
+            column = sub.get("column")
+            if column is not None:
+                raw[f"{group}_column"] = column
+
     # Handle nested early_stopping dict
     es_raw = raw.pop("early_stopping", {})
     if isinstance(es_raw, dict):

@@ -33,7 +33,9 @@ class AppConfig:
     test_file: str | None = None
     target: str = "moltxt"
     corpus_file: str | None = None
+    corpus_column: str = "text"
     custom_tokens_file: str | None = None
+    custom_tokens_column: str = "token"
     custom_tokenize: str | None = None
     custom_metrics: str | None = None
     vocab_size: int = 1000

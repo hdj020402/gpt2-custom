@@ -4,12 +4,17 @@ jobtype: ...
 seed: 42
 
 ### Dataset ###
-train_file: null
-val_file: null
-test_file: null
-target: 'moltxt'
-corpus_file: null
-custom_tokens_file: null
+dataset:
+  train_file: null
+  val_file: null
+  test_file: null
+  target: 'moltxt'
+corpus:
+  file: null
+  column: 'text'
+custom_tokens:
+  file: null
+  column: 'token'
 custom_tokenize: null   # Path to .py defining custom tokenize function (changes invalidate cache)
 custom_metrics: null    # Path to .py defining compute_metrics/preprocess_logits (no cache impact)
 vocab_size: 1000
