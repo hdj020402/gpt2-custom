@@ -23,7 +23,7 @@ def _load_one(param: dict, key: str) -> DatasetDict | Dataset | None:
 
     if key == "train_val":
         return load_dataset("csv", data_files={"train": paths[0], "val": paths[1]})
-    return load_dataset("csv", data_files=paths[0])
+    return Dataset.from_csv(paths[0])
 
 
 def gen_dataset(param: dict) -> dict[str, DatasetDict | Dataset | None]:
