@@ -1,4 +1,6 @@
+import argparse
 import time, os
+import yaml
 os.environ['CUBLAS_WORKSPACE_CONFIG'] = ':4096:8'
 os.environ["PYTHONHASHSEED"] = "0"
 os.environ["HF_DATASETS_CACHE"] = os.path.abspath("./cache")
@@ -28,7 +30,21 @@ def _get_world_size() -> int:
 
 
 def main():
-    param = load_config()
+    parser = argparse.ArgumentParser(description="GPT-2 training/hpo/generation runner")
+    parser.add_argument(
+        "-c", "--config",
+        default="configs/model_parameters.yml",
+        help="Path to the YAML config file (default: configs/model_parameters.yml)",
+    )
+    parser.add_argument(
+        "-hc", "--hpo-config",
+        default="configs/hpo.yml",
+        help="Path to the HPO search-space YAML, used only when mode=hpo "
+             "(default: configs/hpo.yml)",
+    )
+    args = parser.parse_args()
+
+    param = load_config(args.config)
 
     # Detect distributed environment (set by torchrun / torch.distributed.launch).
     local_rank = int(os.environ.get('LOCAL_RANK', -1))
@@ -64,8 +80,7 @@ def main():
     if param['mode'] in ['training', 'fine-tuning']:
         training(param)
     elif param['mode'] == 'hpo':
-        with open('configs/hpo.yml', 'r', encoding='utf-8') as ht:
-            import yaml
+        with open(args.hpo_config, 'r', encoding='utf-8') as ht:
             ht_param: dict[str, dict] = yaml.full_load(ht)
         hpo(param, ht_param)
     elif param['mode'] == 'generation':
