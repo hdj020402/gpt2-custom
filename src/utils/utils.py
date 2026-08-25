@@ -72,9 +72,11 @@ class LogManager:
 
         os.makedirs(self.param['output_dir'], exist_ok=True)
         log_file_path = f"{self.param['output_dir']}/{self._logger_name}.log"
-        shutil.copy('configs/model_parameters.yml', self.param['output_dir'])
+        shutil.copy(self.param.get('config_path', 'configs/model_parameters.yml'),
+                    os.path.join(self.param['output_dir'], 'model_parameters.yml'))
         if self.param['mode'] == 'hpo':
-            shutil.copy('configs/hpo.yml', self.param['output_dir'])
+            shutil.copy(self.param.get('hpo_config_path', 'configs/hpo.yml'),
+                        os.path.join(self.param['output_dir'], 'hpo.yml'))
 
         self.logger = setup_logger(self._logger_name, log_file_path)
 

@@ -45,6 +45,8 @@ def main():
     args = parser.parse_args()
 
     param = load_config(args.config)
+    param['config_path'] = args.config
+    param['hpo_config_path'] = args.hpo_config
 
     # Detect distributed environment (set by torchrun / torch.distributed.launch).
     local_rank = int(os.environ.get('LOCAL_RANK', -1))
