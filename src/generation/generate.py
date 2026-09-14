@@ -81,7 +81,7 @@ def generation_cpu(param: dict):
                 do_sample=True if param['temperature'] > 0 else False,
                 pad_token_id=tokenizer.pad_token_id,
                 )
-            generated_text = outputs[0]['generated_text'][len(prompt):]  # 去掉 prompt
+            generated_text = outputs[0]['generated_text'][len(prompt):]  # strip the prompt
             generated_texts.append(generated_text)
 
         full_generated_sequences = [
