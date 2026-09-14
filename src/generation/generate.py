@@ -13,9 +13,9 @@ def gen_prompts(param: dict) -> list[str]:
     prompts_list = []
     for sample in datasets['test']:
         full_text: str = sample[param['column']]
-        energy_tag_start_index = full_text.find(param['start_token'], 1)
-        if energy_tag_start_index != -1:
-            prompt = full_text[:energy_tag_start_index + len(param['start_token'])]
+        start_token_index = full_text.find(param['start_token'], 1)
+        if start_token_index != -1:
+            prompt = full_text[:start_token_index + len(param['start_token'])]
             prompts_list.append(prompt)
     return prompts_list
 
